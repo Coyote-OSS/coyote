@@ -118,6 +118,13 @@ class MarkdownTest extends TestCase
         $this->assertStringContainsString('@ 2Ghz', trim($input));
     }
 
+    public function testParseNumbersOfOrderedList()
+    {
+        $this->assertEquals(
+            "<ol start=\"3\">\n<li value=\"3\">three</li>\n<li value=\"7\">seven</li>\n</ol>",
+            trim($this->markdown->parse("3. three\n7. seven")));
+    }
+
     public function testParseLinks()
     {
         $input = '<a href="http://www.google.pl/">http://www.google.pl/</a>';

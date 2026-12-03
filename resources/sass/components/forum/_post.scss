@@ -67,6 +67,18 @@
     @include theme.property(color, style.$red-600, style.$red-400);
   }
 
+  // author of the deleted post is banned (temporarily or permanently)
+  .post-deletion-author--banned {
+    font-weight: 600;
+    white-space: nowrap;
+    @include theme.property(color, style.$red-600, style.$red-400);
+
+    .username {
+      @include theme.property(color, style.$red-600, style.$red-400);
+      text-decoration: line-through;
+    }
+  }
+
   &.card-post-folded {
     font-size: 11px;
   }

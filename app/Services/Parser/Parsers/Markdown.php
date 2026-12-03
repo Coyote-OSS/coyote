@@ -14,6 +14,7 @@ use League\CommonMark\Environment\Environment;
 use League\CommonMark\Extension\Autolink\AutolinkExtension;
 use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
 use League\CommonMark\Extension\CommonMark\Node\Block\FencedCode;
+use League\CommonMark\Extension\CommonMark\Node\Block\ListItem;
 use League\CommonMark\Extension\Strikethrough\StrikethroughExtension;
 use League\CommonMark\Extension\Table\TableExtension;
 use League\CommonMark\Extension\TaskList\TaskListExtension;
@@ -41,6 +42,7 @@ class Markdown implements Parser
         $environment->addInlineParser(new EmojiParser());
         $environment->addRenderer(EmojiNode::class, new EmojiRenderer());
         $environment->addRenderer(FencedCode::class, new FencedCodeRenderer());
+        $environment->addRenderer(ListItem::class, new NumberedListItemRenderer());
 
         $converter = new MarkdownConverter($environment);
         return $converter->convert($text);

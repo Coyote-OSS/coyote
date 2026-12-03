@@ -295,6 +295,8 @@ readonly class FontAwesomeFree
             'postBanAuthor'                             => 'fas fa-user-slash',
             'postDeleted'                               => 'fa-solid fa-trash-can',
             'postAuthorBlocked'                         => 'fa-solid fa-user-slash',
+            'postDeletedAuthorBannedTemporarily'        => 'fa-solid fa-user-clock',
+            'postDeletedAuthorBannedPermanently'        => 'fa-solid fa-user-lock',
             'postAccept'                                => $faTick,
             'postAcceptAccepted'                        => $faTick,
             'postEditHistoryShow'                       => 'fas fa-up-right-from-square',

@@ -38,6 +38,11 @@ class PurifierTest extends TestCase
         $this->assertIdentity('<p><span><iframe src="https://youtube.com/embed/enOjqwOE1ec" class="youtube-player"></iframe></span></p>');
     }
 
+    public function testAllowNumbersOfOrderedList()
+    {
+        $this->assertIdentity('<ol><li value="3">three</li><li value="7">seven</li></ol>');
+    }
+
     private function assertIdentity(string $input): void
     {
         $this->assertHtmlTransformation($input, $input);

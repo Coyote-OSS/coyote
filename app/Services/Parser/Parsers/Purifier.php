@@ -17,7 +17,7 @@ class Purifier implements Parser {
         $config->loadArray([
             'Core.Encoding'                  => 'UTF-8',
             'Cache.SerializerPath'           => storage_path('app/purifier'),
-            'HTML.Allowed'                   => 'b,strong,i,em,u,a[href|title|data-user-id|class],p,br,ul,ol,li,span,' .
+            'HTML.Allowed'                   => 'b,strong,i,em,u,a[href|title|data-user-id|class],p,br,ul,ol,li[value],span,' .
                 'img[width|height|alt|src|title|class],sub,sup,pre,code[class],div,kbd,mark,h1,h2,h3,h4,h5,h6,blockquote,del,' .
                 'table,thead,tbody,tr,th[abbr],td[abbr],hr,dfn,var,samp,iframe[src|class|allowfullscreen],div[class]',
             'Attr.AllowedClasses'            => [

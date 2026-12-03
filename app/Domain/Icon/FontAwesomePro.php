@@ -343,6 +343,8 @@ readonly class FontAwesomePro {
             'postBanAuthor'                             => 'fa-light fa-user-slash',
             'postDeleted'                               => 'fa-light fa-trash-can',
             'postAuthorBlocked'                         => 'fa-light fa-user-slash',
+            'postDeletedAuthorBannedTemporarily'        => 'fa-light fa-user-clock',
+            'postDeletedAuthorBannedPermanently'        => 'fa-light fa-user-lock',
             'postAccept'                                => $faTick,
             'postAcceptAccepted'                        => 'fa-light fa-circle-check',
             'postEditHistoryShow'                       => 'fa-light fa-up-right-from-square',
