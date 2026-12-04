@@ -57,6 +57,9 @@ class JobsController extends Controller
     {
         /** @var User $user */
         $user = $auth->guard('api')->user();
+        if ($job->exists && $job->user_id !== $user->id && !$user->can('job-update')) {
+            abort(Response::HTTP_FORBIDDEN);
+        }
         JobApiResource::$parser = app('parser.job');
         if (!$job->exists) {
             $job = $submitJob->loadDefaults($job, $user);
