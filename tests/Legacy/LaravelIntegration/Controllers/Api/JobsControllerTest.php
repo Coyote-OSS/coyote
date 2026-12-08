@@ -200,6 +200,18 @@ class JobsControllerTest extends TestCase
         $response->assertJsonFragment(['title' => $data['title']]);
     }
 
+    public function testUpdateJobOfAnotherUserIsForbidden()
+    {
+        $owner = factory(User::class)->create();
+        $job = factory(Job::class)->create(['user_id' => $owner->id]);
+        $title = $job->title;
+
+        $response = $this->json('PUT', '/v1/jobs/' . $job->id, ['title' => 'Overwritten by another user'], ['Authorization' => 'Bearer ' . $this->token, 'Accept' => 'application/json']);
+
+        $this->assertEquals(403, $response->getStatusCode());
+        $this->assertEquals($title, $job->fresh()->title);
+    }
+
     public function testNotEnoughFunds()
     {
         $response = $this->json('POST', '/v1/jobs',
