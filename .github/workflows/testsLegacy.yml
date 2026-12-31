@@ -29,7 +29,7 @@ jobs:
           ACCEPTANCE_TEST: acceptance
 
       - name: Setup owner
-        run: sudo chown -R packer:packer ./ # User with UID 1000 on host machine
+        run: sudo chown -R 1000:1000 ./ # User with UID 1000 on host machine
 
       - name: Install coyote server
         run: make install-server

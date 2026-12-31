@@ -60,7 +60,7 @@ jobs:
         run: docker compose -f docker-compose.yaml up -d
 
       - name: Setup directory owner
-        run: sudo chown -R packer:packer ./ # User with UID 1000 on host machine
+        run: sudo chown -R 1000:1000 ./ # User with UID 1000 on host machine
 
       - name: Install coyote server
         run: make composer-install migrate
@@ -102,7 +102,7 @@ jobs:
         run: docker compose -f docker-compose.yaml up -d
 
       - name: Setup directory owner
-        run: sudo chown -R packer:packer ./ # User with UID 1000 on host machine
+        run: sudo chown -R 1000:1000 ./ # User with UID 1000 on host machine
 
       - name: Install coyote server
         run: make composer-install migrate
