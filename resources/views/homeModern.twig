@@ -315,26 +315,30 @@
             </div>
           </div>
           {% if participants[topic.id] is defined %}
+            {% set topicParticipants = participants[topic.id] %}
+            {# only the author takes part: invite others to answer #}
+            {% set unanswered = topicParticipants.users|length == 1 and topicParticipants.more == 0 %}
             <div class="home-topic__participants">
-              {% for user in participants[topic.id].users %}
+              {% if unanswered %}<div class="home-topic__unanswered">{% endif %}
+              {% for user in topicParticipants.users %}
                 {# most active participant on top: each avatar covers the next one #}
                 <a href="{{ user.profileUrl }}" class="home-topic__participant" style="z-index:{{ loop.revindex }}"
                    title="{{ user.name }}: {{ declination(user.posts, ['post', 'posty', 'postów']) }}">
                   {{ user_avatar(user.avatarUrl, user.name) }}
                 </a>
               {% endfor %}
-              {% if participants[topic.id].more > 0 %}
+              {% if topicParticipants.more > 0 %}
                 <span class="home-topic__participant home-topic__participant--more" style="z-index:0"
-                      title="i {{ declination(participants[topic.id].more, ['inna osoba', 'inne osoby', 'innych osób']) }}">
-                  +{{ participants[topic.id].more }}
+                      title="i {{ declination(topicParticipants.more, ['inna osoba', 'inne osoby', 'innych osób']) }}">
+                  +{{ topicParticipants.more }}
                 </span>
               {% endif %}
-              {% if participants[topic.id].users|length == 1 and participants[topic.id].more == 0 %}
-                {# only the author takes part: invite others to answer #}
-                <a class="home-topic__reply" href="{{ route('forum.topic', [topic.forum_slug, topic.id, topic.slug]) }}"
-                   title="Nikt jeszcze nie odpowiedział, bądź pierwszy">
-                  {{ icon('homepageActivityReply') }} Odpowiedz
-                </a>
+              {% if unanswered %}
+                  <a class="home-topic__reply" href="{{ route('forum.topic', [topic.forum_slug, topic.id, topic.slug]) }}"
+                     title="Nikt jeszcze nie odpowiedział, bądź pierwszy">
+                    {{ icon('homepageActivityReply') }} Odpowiedz
+                  </a>
+                </div>
               {% endif %}
             </div>
           {% endif %}

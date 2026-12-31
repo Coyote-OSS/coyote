@@ -390,27 +390,47 @@ body:has(.home-members--docked) {
     }
   }
 
-  // next to a lonely author's avatar, in place of the other participants;
+  // a pill around the lonely author's avatar, inviting others to reply;
   // styled like the "answered" replies counter, which it turns the topic into
+  &__unanswered {
+    display:       inline-flex;
+    align-items:   center;
+    padding:       2px;
+    border-radius: 16px;
+    transition:    background-color .15s;
+    @include theme.property(background, style.$green-050, style.$green-950);
+
+    .home-topic__participant {
+      transition: box-shadow .15s;
+      // the avatar's ring blends into the pill instead of the tile
+      @include theme.property(box-shadow, 0 0 0 2px style.$green-050, 0 0 0 2px style.$green-950);
+    }
+
+    &:has(.home-topic__reply:hover, .home-topic__reply:focus-visible) {
+      background: style.$green-600;
+
+      .home-topic__participant {
+        box-shadow: 0 0 0 2px style.$green-600;
+      }
+    }
+  }
+
   &__reply {
     display:         inline-flex;
     align-items:     center;
     gap:             5px;
-    height:          24px;
-    margin-left:     8px;
-    padding:         0 10px;
-    border-radius:   12px;
+    padding:         0 10px 0 6px;
     font-size:       12px;
+    line-height:     28px;
     white-space:     nowrap;
     text-decoration: none;
-    transition:      background-color .15s, color .15s;
-    @include theme.property(background, style.$green-050, style.$green-950);
+    transition:      color .15s;
     @include theme.var(color, $home-accent);
 
     &:hover, &:focus-visible {
       text-decoration: none;
-      background: style.$green-600;
-      color:      style.$white;
+      outline:         none; // the pill around it shows the focus
+      color:           style.$white;
     }
   }
 }
