@@ -449,10 +449,13 @@ body:has(.home-members--docked) {
     &__date {
       margin-left: 0;
     }
+  }
+}
 
-    &__participants {
-      display: none;
-    }
+// The participants' avatars take room from the titles: below this width, titles come first.
+@container (max-width: 600px) {
+  .home-topic__participants {
+    display: none;
   }
 }
 
