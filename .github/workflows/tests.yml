@@ -108,7 +108,11 @@ jobs:
         run: make composer-install migrate
 
       - name: Prepare application for integration tests
-        run: docker compose exec -T php php artisan db:seed --class=IntegrationTestSeeder
+        run: |
+          docker compose exec -T php yarn --cwd neon2/web install
+          docker compose exec -T php yarn install
+          docker compose exec -T php yarn run prod
+          docker compose exec -T php php artisan db:seed --class=IntegrationTestSeeder
 
       - name: Run system integration tests
         run: docker compose exec -T php bash -c './vendor/bin/phpunit ./tests/Integration/'
