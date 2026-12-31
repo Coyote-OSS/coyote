@@ -395,23 +395,15 @@ body:has(.home-members--docked) {
   &__unanswered {
     display:       inline-flex;
     align-items:   center;
-    padding:       2px;
-    border-radius: 16px;
+    // room for the avatar's ring, in the tile's color: it sets the avatar
+    // apart from the pill, even a default avatar of the pill's color
+    padding:       4px;
+    border-radius: 18px;
     transition:    background-color .15s;
     @include theme.property(background, style.$green-050, style.$green-950);
 
-    .home-topic__participant {
-      transition: box-shadow .15s;
-      // the avatar's ring blends into the pill instead of the tile
-      @include theme.property(box-shadow, 0 0 0 2px style.$green-050, 0 0 0 2px style.$green-950);
-    }
-
     &:has(.home-topic__reply:hover, .home-topic__reply:focus-visible) {
       background: style.$green-600;
-
-      .home-topic__participant {
-        box-shadow: 0 0 0 2px style.$green-600;
-      }
     }
   }
 

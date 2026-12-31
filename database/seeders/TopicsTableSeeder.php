@@ -69,6 +69,14 @@ class TopicsTableSeeder extends Seeder {
             ],
         ],
         [
+            // unanswered, e.g. for the homepage's invitation to reply
+            'title' => 'Is Rust worth learning for embedded development?',
+            'forum' => 'Rust',
+            'posts' => [
+                ['user' => 'acceptance-test-8', 'text' => "I write firmware in C for a living. Would Rust make my life easier, or is the tooling not there yet?"],
+            ],
+        ],
+        [
             'title' => 'Choosing between SQL and NoSQL for a new project',
             'forum' => 'Bazy_danych',
             'posts' => [
@@ -87,10 +95,26 @@ class TopicsTableSeeder extends Seeder {
         ],
         [
             // unanswered, e.g. for the homepage's invitation to reply
+            'title' => 'Which game engine for a first 2D platformer?',
+            'forum' => 'Gamedev',
+            'posts' => [
+                ['user' => 'acceptance-test-4', 'text' => 'I want to make a small 2D platformer as a hobby project. Godot, Unity or something else?'],
+            ],
+        ],
+        [
+            // unanswered, e.g. for the homepage's invitation to reply
             'title' => 'How do I write my first unit test in Java?',
             'forum' => 'Java',
             'posts' => [
                 ['user' => 'user', 'text' => "I've never written a unit test before. Where should I start with JUnit?"],
+            ],
+        ],
+        [
+            // unanswered, e.g. for the homepage's invitation to reply
+            'title' => 'Goroutines leaking in a long-running service',
+            'forum' => 'Go',
+            'posts' => [
+                ['user' => 'acceptance-test-122', 'text' => 'Memory of our Go service keeps growing, and pprof shows thousands of goroutines blocked on a channel. How do I find where they come from?'],
             ],
         ],
     ];
