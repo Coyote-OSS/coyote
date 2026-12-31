@@ -1,0 +1,16 @@
+{% extends 'user.base' %}
+{% block title %}Funkcje eksperymentalne {{ parent() }}{% endblock %}
+
+{% import 'legacyComponents.forms' as forms %}
+
+{% block content %}
+  <h2>Funkcje eksperymentalne</h2>
+  <div class="card">
+    <div class="card-body">
+      {{ form_open({'method': 'POST', 'role': 'form', 'url': route('user.experimental')}) }}
+      {{ forms.select('modern_homepage', 'Nowa strona główna', modernHomepageChoices, modernHomepage, {}, 'Odświeżony wygląd strony głównej serwisu.') }}
+      {{ forms.submit('Zapisz', 'Zapisywanie...') }}
+      {{ form_close() }}
+    </div>
+  </div>
+{% endblock %}

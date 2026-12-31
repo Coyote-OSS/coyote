@@ -3,6 +3,7 @@ namespace Coyote\Http\Controllers;
 
 use Coyote\Activity;
 use Coyote\Domain\DiscreetDate;
+use Coyote\Domain\Homepage\ModernHomepage;
 use Coyote\Domain\Homepage\TopicSummaries;
 use Coyote\Domain\Online\CommunityMembers;
 use Coyote\Domain\Online\Viewers;
@@ -29,7 +30,6 @@ use Coyote\Services\Session\Renderer;
 use Coyote\User;
 use Illuminate\Contracts\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 use Modules\Campaigns;
 
@@ -64,7 +64,7 @@ class HomeController extends Controller {
             'campaign_banners_home_desktop' => $presenter->bannerSet(Campaigns\DeviceType::Desktop),
             'campaign_banners_home_mobile'  => $presenter->bannerSet(Campaigns\DeviceType::Mobile),
         ];
-        if (Gate::any(['alpha-access', 'beta-access'])) {
+        if (ModernHomepage::fromSetting($this->getSetting('homepage.modern'))->isEnabled()) {
             /** @var TopicSummaries $summaries */
             $summaries = app(TopicSummaries::class);
             $topicIds = [

@@ -15,6 +15,8 @@ $this->group(['namespace' => 'User', 'prefix' => 'User', 'middleware' => 'auth',
     // ustawienia uzytkownika
     $this->get('Settings', ['uses' => 'SettingsController@index', 'as' => 'settings']);
     $this->post('Settings', 'SettingsController@save');
+    $this->get('Experimental', ['uses' => 'ExperimentalController@index', 'as' => 'experimental']);
+    $this->post('Experimental', 'ExperimentalController@save');
 
     $this->get('Notifications', ['uses' => 'NotificationsController@index', 'as' => 'notifications']);
     $this->get('Notifications/Settings', ['uses' => 'NotificationsController@settings', 'as' => 'notifications.settings']);

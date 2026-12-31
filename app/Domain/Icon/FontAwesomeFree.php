@@ -127,6 +127,7 @@ readonly class FontAwesomeFree
             'userAccount.relations'                     => 'fas fa-user-group',
             'userAccount.notificationSettings'          => 'fas fa-bell',
             'userAccount.miscellaneousSettings'         => 'fas fa-user-gear',
+            'userAccount.experimentalFeatures'          => 'fas fa-flask',
             'userAccount.passwordChange'                => 'fas fa-unlock-keyhole',
             'userAccount.access'                        => 'fas fa-door-open',
             'userAccount.apiTokens'                     => 'fas fa-key',

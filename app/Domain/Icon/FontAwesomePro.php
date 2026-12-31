@@ -168,6 +168,7 @@ readonly class FontAwesomePro {
             'userAccount.relations'                     => 'fa-light fa-user-group',
             'userAccount.notificationSettings'          => 'fa-light fa-bell',
             'userAccount.miscellaneousSettings'         => 'fa-light fa-user-gear',
+            'userAccount.experimentalFeatures'          => 'fa-light fa-flask',
             'userAccount.passwordChange'                => 'fa-light fa-unlock-keyhole',
             'userAccount.access'                        => 'fa-light fa-door-open',
             'userAccount.apiTokens'                     => 'fa-light fa-key',
