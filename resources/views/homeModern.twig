@@ -329,6 +329,13 @@
                   +{{ participants[topic.id].more }}
                 </span>
               {% endif %}
+              {% if participants[topic.id].users|length == 1 and participants[topic.id].more == 0 %}
+                {# only the author takes part: invite others to answer #}
+                <a class="home-topic__reply" href="{{ route('forum.topic', [topic.forum_slug, topic.id, topic.slug]) }}"
+                   title="Nikt jeszcze nie odpowiedział, bądź pierwszy">
+                  {{ icon('homepageActivityReply') }} Odpowiedz
+                </a>
+              {% endif %}
             </div>
           {% endif %}
         </div>

@@ -389,6 +389,30 @@ body:has(.home-members--docked) {
       @include muted;
     }
   }
+
+  // next to a lonely author's avatar, in place of the other participants;
+  // styled like the "answered" replies counter, which it turns the topic into
+  &__reply {
+    display:         inline-flex;
+    align-items:     center;
+    gap:             5px;
+    height:          24px;
+    margin-left:     8px;
+    padding:         0 10px;
+    border-radius:   12px;
+    font-size:       12px;
+    white-space:     nowrap;
+    text-decoration: none;
+    transition:      background-color .15s, color .15s;
+    @include theme.property(background, style.$green-050, style.$green-950);
+    @include theme.var(color, $home-accent);
+
+    &:hover, &:focus-visible {
+      text-decoration: none;
+      background: style.$green-600;
+      color:      style.$white;
+    }
+  }
 }
 
 // Narrow list (e.g. on a small screen):

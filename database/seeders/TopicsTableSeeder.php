@@ -85,6 +85,14 @@ class TopicsTableSeeder extends Seeder {
                 ['user' => 'acceptance-test-123', 'text' => "I'd add hashing and basic dynamic programming to that list."],
             ],
         ],
+        [
+            // unanswered, e.g. for the homepage's invitation to reply
+            'title' => 'How do I write my first unit test in Java?',
+            'forum' => 'Java',
+            'posts' => [
+                ['user' => 'user', 'text' => "I've never written a unit test before. Where should I start with JUnit?"],
+            ],
+        ],
     ];
 
     public function run(): void {

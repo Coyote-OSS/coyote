@@ -101,6 +101,23 @@ class ModelsFactory
         return $post;
     }
 
+    public function newTopicWithParticipantsReturn(int $participants): Topic
+    {
+        $forumId = $this->newForumReturnId();
+        /** @var Topic $topic */
+        $topic = Topic::query()->find($this->newTopicReturnId($forumId));
+        for ($i = 0; $i < $participants; $i++) {
+            new Post([
+                'text'     => 'irrelevant',
+                'ip'       => 'irrelevant',
+                'topic_id' => $topic->id,
+                'forum_id' => $forumId,
+                'user_id'  => $this->newUserReturn()->id,
+            ])->save();
+        }
+        return $topic;
+    }
+
     private function newForumReturnId(): int
     {
         /** @var Forum $forum */

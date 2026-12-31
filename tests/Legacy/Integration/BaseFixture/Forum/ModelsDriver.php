@@ -82,6 +82,10 @@ readonly class ModelsDriver {
         $this->models->newPostReturn(authorPhotoUrl:$authorPhotoUrl);
     }
 
+    public function newTopicWithParticipantsReturn(int $participants): \Coyote\Topic {
+        return $this->models->newTopicWithParticipantsReturn($participants);
+    }
+
     public function newPostReturnAuthorId(string $contentMarkdown): int {
         $post = $this->models->newPostReturn($contentMarkdown);
         return $post->user_id;
